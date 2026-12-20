@@ -7,7 +7,7 @@ package poker;
     private boolean visible;
 
     // constructor usado en todas las cartas
-    public Carta(Palo palo, Valor valor, boolean visible) {
+    public Carta(Valor valor, Palo palo, boolean visible) {
         this.palo=palo;
         this.valor=valor;
         this.visible=visible;
@@ -19,10 +19,10 @@ package poker;
     todas las cartas se crearan y meteran en un mazo, el mazo las repartira y en juego la carta sera visible o invisible
     por el momento dejare los 2 constructores pero creo que no sera necesario un segundo constructor, al menos que el mazo cree cartas 
     */
-    public Carta(Palo palo, Valor valor) {
+    public Carta(Valor valor, Palo palo) {
         this.palo = palo;
         this.valor = valor;
-        this.visible = true;
+        this.visible = false;
     }
 
     /*
