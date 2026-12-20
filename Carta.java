@@ -18,6 +18,7 @@ package poker;
     realmente necesito 2 constructores??? 
     todas las cartas se crearan y meteran en un mazo, el mazo las repartira y en juego la carta sera visible o invisible
     por el momento dejare los 2 constructores pero creo que no sera necesario un segundo constructor, al menos que el mazo cree cartas 
+    cambio el visible por false, sera mejor el false asi el constructor que se use al crear el mazo es el corto
     */
     public Carta(Valor valor, Palo palo) {
         this.palo = palo;
