@@ -56,18 +56,18 @@ package poker;
     // se agrega un espacio porque en las pruebas el 10 tenia un tama;o diferente
     // se agrega el valor de blackjack, se confia en el yo del futuro para que resuelva el tema del As en eljuego
     public enum Valor {
-        DOS("2 ", 2, 2),
-        TRES("3 ", 3, 3),
-        CUATRO("4 ", 4, 4),
-        CINCO("5 ", 5, 5),
-        SEIS("6 ", 6, 6),
-        SIETE("7 ", 7, 6),
-        OCHO("8 ", 8, 8),
-        NUEVE("9 ", 9, 9),
+        DOS(" 2", 2, 2),
+        TRES(" 3", 3, 3),
+        CUATRO(" 4", 4, 4),
+        CINCO(" 5", 5, 5),
+        SEIS(" 6", 6, 6),
+        SIETE(" 7", 7, 7),
+        OCHO(" 8", 8, 8),
+        NUEVE(" 9", 9, 9),
         DIEZ("10", 10, 10),
-        J("J ", 11, 10),
-        Q("Q ", 12, 10),
-        K("K ", 13, 10),
+        J(" J", 11, 10),
+        Q(" Q", 12, 10),
+        K(" K", 13, 10),
         AS("As", 14, 11);
 
         private final String simboloCarta;
@@ -138,6 +138,6 @@ package poker;
 
     @Override
     public String toString() {
-        return isVisible() ? "| " + getSimboloCarta() + getSimboloPalo() + " |" : "| X ? |";
+        return isVisible() ? "|" + getSimboloCarta() + getSimboloPalo() + "|" : "| ? |";
     }
 }

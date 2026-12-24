@@ -19,6 +19,26 @@ public class Pruebas {
         c2.voltearCarta();
         System.out.println("2. "+c2.toString());
 
+        Carta c3 = m1.getCartaAleatorio();
+        c3.voltearCarta();
+        System.out.println("3. "+c3.toString());
 
+        Carta c4 = m1.getCartaAleatorio();
+        c4.voltearCarta();
+        System.out.println("4. "+c4.toString());
+
+        Carta [] mano = new Carta[2];
+        mano[0]=c3;
+        mano[1]=c4;
+        System.out.println(mano.toString());
+
+
+        Mano h1 = new Mano();
+        // esto esta bien
+        m1.manoBlackjack(h1);
+        
+        System.out.println(h1.toString());
+
+        
     }
 }
