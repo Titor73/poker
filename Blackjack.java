@@ -11,9 +11,7 @@ public class Blackjack {
         this.mesa = mesa;
         this.entrada = new Scanner(System.in);
         this.partidaTerminada = false;
-        if (mesa.getCrupier().getMazo().cantidadCartas() < 60) {
-            mesa.getCrupier().getMazo().mazoBlackJack();
-        }
+        mesa.getCrupier().getMazo().mazoBlackJack();
     }
 
     public void jugar() {
@@ -31,17 +29,9 @@ public class Blackjack {
     private void jugarRonda() {
         Crupier crupier = mesa.getCrupier();
 
-        // 1. Verificar si hay menos de 60 cartas para rehacer el mazo de 260
-        if (crupier.getMazo().cantidadCartas() < 60) {
-            crupier.getMazo().mazoBlackJack();
-            System.out.println("Quedaban menos de 60 cartas. El crupier preparó un nuevo mazo de 260 cartas.");
-        }
-
-        // 2. Limpiar manos de la ronda anterior (jugadores + crupier)
+        if (crupier.getMazo().cantidadCartas() < 60) crupier.getMazo().mazoBlackJack();
         mesa.limpiarMesa();
-        crupier.getMano().descartarMano();
 
-        // 3. Flujo de la ronda
         faseApuestas();
         repartoInicial();
         mostrarMesa();
@@ -54,7 +44,7 @@ public class Blackjack {
         System.out.println("\n=== FASE DE APUESTAS ===");
         for (Jugador j : mesa.getJugadores()) {
             if (j != null && j.tieneDinero()) {
-                System.out.print(j.getNombre() + " (Dinero: $" + j.getDinero() + "), ingresa tu apuesta: ");
+                System.out.print(j.getNombre() + " Dinero: $" + j.getDinero() + ", ingresa tu apuesta: ");
                 int monto = Integer.parseInt(entrada.nextLine());
                 j.apostar(monto);
             }
@@ -73,7 +63,7 @@ public class Blackjack {
 
     private void mostrarMesa() {
         System.out.println("\n--- ESTADO DE LA MESA ---");
-        System.out.println("Crupier: " + mesa.getCrupier().getMano().getCartas());
+        System.out.println("Crupier: " + mesa.getCrupier());
         for (Jugador j : mesa.getJugadores()) {
             if (j != null && j.getMano1().getApuesta() > 0) {
                 System.out.println(j);
@@ -85,7 +75,6 @@ public class Blackjack {
         System.out.println("\n=== TURNO DE LOS JUGADORES ===");
         for (Jugador j : mesa.getJugadores()) {
             if (j == null || j.getMano1().getApuesta() == 0) continue;
-
             jugarMano(j, j.getMano1(), "Mano 1", true);
 
             // Si el jugador partió su mano, ahora juega Mano 2
@@ -101,11 +90,11 @@ public class Blackjack {
 
         while (!plantado && !mano.estaPasada()) {
             System.out.println("\nTurno de " + j.getNombre() + " - " + etiqueta);
-            System.out.println("Cartas: " + mano.getCartas() + " (Puntaje: " + mano.calcularPuntajeBlackjack() + ")");
-            System.out.println("Crupier muestra: " + crupier.getMano().getCartas());
+            System.out.println("Cartas: " + mano.getCartas() + " Puntaje: " + mano.calcularPuntajeBlackjack());
+            System.out.println("Crupier: " + crupier);
 
             if (mano.tieneBlackjack()) {
-                System.out.println("¡Blackjack!");
+                System.out.println("=====   IS BLACKJACK   =====");
                 break;
             }
 
@@ -160,8 +149,7 @@ public class Blackjack {
         System.out.println("\n=== TURNO DEL CRUPIER ===");
         Crupier crupier = mesa.getCrupier();
         crupier.finalBlackjack();
-        System.out.println("Crupier final: " + crupier.getMano().getCartas()
-                + " (Puntaje: " + crupier.getMano().calcularPuntajeBlackjack() + ")");
+        System.out.println("Crupier final: " + crupier + " Puntaje: " + crupier.getMano().calcularPuntajeBlackjack());
     }
 
     private void resolverRonda() {
@@ -171,11 +159,9 @@ public class Blackjack {
 
         for (Jugador j : mesa.getJugadores()) {
             if (j == null) continue;
-
             evaluarMano(j, j.getMano1(), "Mano 1", puntajeCrupier, crupierPasado);
-            if (j.getMano2() != null) {
-                evaluarMano(j, j.getMano2(), "Mano 2", puntajeCrupier, crupierPasado);
-            }
+            if (j.getMano2() != null) evaluarMano(j, j.getMano2(), "Mano 2", puntajeCrupier, crupierPasado);
+
             System.out.println(j.getNombre() + " ahora tiene $" + j.getDinero());
         }
     }
@@ -186,16 +172,16 @@ public class Blackjack {
         int puntajeJugador = mano.calcularPuntajeBlackjack();
 
         if (mano.estaPasada()) {
-            System.out.println(j.getNombre() + " (" + etiqueta + "): Se pasó de 21. Pierde $" + mano.getApuesta());
+            System.out.println(j.getNombre() + " " + etiqueta + " : Se pasó de 21");
             mano.setApuesta(0);
         } else if (crupierPasado || puntajeJugador > puntajeCrupier) {
-            System.out.println(j.getNombre() + " (" + etiqueta + "): ¡Gana!");
+            System.out.println(j.getNombre() + " " + etiqueta + " : ¡Gana!");
             j.ganarMano(mano, 2);
         } else if (puntajeJugador == puntajeCrupier) {
-            System.out.println(j.getNombre() + " (" + etiqueta + "): Empate (Push).");
+            System.out.println(j.getNombre() + " " + etiqueta + " : Empate");
             j.ganarMano(mano, 1);
         } else {
-            System.out.println(j.getNombre() + " (" + etiqueta + "): Pierde $" + mano.getApuesta());
+            System.out.println(j.getNombre() + " " + etiqueta + " : Pierde ");
             mano.setApuesta(0);
         }
     }

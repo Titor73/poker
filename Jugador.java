@@ -50,7 +50,7 @@ public class Jugador {
         dinero += pool;
     }
 
-    // Para pagar una mano específica en Blackjack (ej. multiplicador 2 si gana, 1 si empata)
+    // ===========================
     public void ganarMano(Mano mano, int multiplicador) {
         dinero += mano.getApuesta() * multiplicador;
         mano.setApuesta(0);
@@ -60,7 +60,7 @@ public class Jugador {
         return dinero > 0;
     }
 
-    // --- Métodos de cartas y manos ---
+    // ===========================
     public void recibirCartaBlackjack(Carta carta) {
         mano1.agregarCartaArriba(carta);
     }
@@ -89,16 +89,15 @@ public class Jugador {
         fold = false;
     }
 
-    // --- Fold (Póker) ---
     public void fold() {
         fold = true;
     }
 
+    // ===========================
     public boolean isFold() {
         return fold;
     }
 
-    // --- Getters y Setters ---
     public int getDinero() {
         return dinero;
     }
@@ -126,9 +125,7 @@ public class Jugador {
     @Override
     public String toString() {
         String info = nombre + " - Dinero $" + dinero + "\n | Mano 1: " + mano1;
-        if (mano2 != null) {
-            info += "\n | Mano 2: " + mano2;
-        }
+        if (mano2 != null) info += "\n | Mano 2: " + mano2;
         return info;
     }
 }

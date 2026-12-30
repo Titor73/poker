@@ -46,13 +46,13 @@ public class Crupier {
 
     public void finalBlackjack (){
         mano.getCartas().get(0).voltearCarta();
-        pedirHata17();
+        pedirHasta17();
     }
 
-    public void pedirHata17 () {
+    public void pedirHasta17 () {
         if (mano.calcularPuntajeBlackjack() >= 17) return;
         darCartaBlackjack();
-        pedirHata17();
+        pedirHasta17();
     }
 
     //===========================
@@ -65,4 +65,8 @@ public class Crupier {
         return mano;
     }
     
+    @Override
+    public String toString() {
+        return mano.getCartas().toString();
+    }
 }

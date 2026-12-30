@@ -42,7 +42,7 @@ public class Mesa {
         crupier.getMano().descartarMano();
     } 
 
-    // Getters
+    // ===========================
     public Jugador[] getJugadores() { 
         return jugadores;
     }
