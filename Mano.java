@@ -14,8 +14,8 @@ public class Mano {
     }
 
 
-    public Mano(ArrayList<Carta> cartas){
-        this.cartas = cartas;
+    public Mano(int apuestaInicial){
+        this.cartas = new ArrayList<>();
         this.apuesta = apuestaInicial;
     }
 
@@ -36,17 +36,60 @@ public class Mano {
     */
     public void descartarMano() {
         cartas.clear();
+        apuesta = 0;
     }
 
-    // no se porque puse este metodo, estaba muy inspirado en la madrugada, creo ... 
-    // ya recorde porque lo puse xd para el crupier, usare mano en jugador y en crupier para asi el crupier pueda mostrar las cartas en mesa a todos
-    // igual funcionara en 21 que las cartas son publicas para todos 
+    //=========  BLACKJACK  =========
+
+    public int calcularPuntajeBlackjack() {
+        int total = 0;
+        int ases = 0;
+
+        for (Carta c : cartas) {
+            total += c.getValor().getValorBlackJack();
+            if (c.getValor() == Carta.Valor.AS) {
+                ases++;
+            }
+        }
+        while (total > 21 && ases > 0) {
+            total -= 10;
+            ases--;
+        }
+        return total;
+    }
+
+    public boolean tieneBlackjack() {
+        return cartas.size() == 2 && calcularPuntajeBlackjack() == 21;
+    }
+
+    public boolean estaPasada() {
+        return calcularPuntajeBlackjack() > 21;
+    }
+    
+    public boolean sePuedePartir() {
+        return cartas.size() == 2 && cartas.get(0).getValor().equals(cartas.get(1).getValor());
+    }
+
+    //===================================
+
     public ArrayList<Carta> getCartas() {
         return cartas;
     }
 
+    public int getApuesta() {
+        return apuesta;
+    }
+
+    public void setApuesta(int apuesta) {
+        this.apuesta = apuesta;
+    }
+
+    public void agregarApuesta(int apuesta) {
+        this.apuesta += apuesta;
+    }
+
     @Override
     public String toString() {
-        return cartas.toString();
+        return " Apuesta $ " + apuesta + "\n" + cartas.toString();
     }
 }

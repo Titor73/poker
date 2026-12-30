@@ -4,36 +4,63 @@ package poker;
 public class Jugador {
 
     private int dinero;
-    private int apuesta;
     private String nombre;
     private Mano mano1;
-    private Mano mano2; //para blackjack si decide partir la mano 
+    private Mano mano2; // para blackjack si decide partir la mano
     private boolean fold;
-    // creando la mesa me di cuenta que me falto agregar el parametro de asiento al jugador para poder saber cuando se retira
     private int asiento;
 
-    // este constructor lo ocupare? no creo pero se queda xd
     public Jugador(String nombre, Mano manoJugador) {
-        this.dinero=2500; // todo jugador empieza con 2500
-        this.nombre=nombre;
-        this.mano1=manoJugador;
-        this.mano2=null;
-        this.fold=false; // para poker
+        this.dinero = 2500;
+        this.nombre = nombre;
+        this.mano1 = manoJugador;
+        this.mano2 = null;
+        this.fold = false;
     }
 
     public Jugador(String nombre) {
-        this.dinero=2500; // todo jugador empieza con 2500
-        this.nombre=nombre;
-        mano1=new Mano();
-        mano2=null;
-        this.fold=false; // para poker
+        this.dinero = 2500;
+        this.nombre = nombre;
+        this.mano1 = new Mano();
+        this.mano2 = null;
+        this.fold = false;
+    }
+
+    // --- Métodos de dinero y apuestas ---
+    public void apostar(int cantidad) {
+        if (cantidad <= 0 || cantidad > dinero) {
+            System.out.println("Apuesta no valida");
+            return;
+        }
+        dinero -= cantidad;
+        mano1.setApuesta(cantidad);
+    }
+
+    public void doblarApuesta(Mano mano) {
+        int extra = mano.getApuesta();
+        if (dinero < extra) {
+            System.out.println("No tienes suficiente dinero para doblar");
+            return;
+        }
+        dinero -= extra;
+        mano.agregarApuesta(extra);
     }
 
     public void ganarApuesta(int pool) {
         dinero += pool;
-
     }
 
+    // Para pagar una mano específica en Blackjack (ej. multiplicador 2 si gana, 1 si empata)
+    public void ganarMano(Mano mano, int multiplicador) {
+        dinero += mano.getApuesta() * multiplicador;
+        mano.setApuesta(0);
+    }
+
+    public boolean tieneDinero() {
+        return dinero > 0;
+    }
+
+    // --- Métodos de cartas y manos ---
     public void recibirCartaBlackjack(Carta carta) {
         mano1.agregarCartaArriba(carta);
     }
@@ -42,54 +69,68 @@ public class Jugador {
         mano1.agregarCarta(carta);
     }
 
-    public void apostar(int apuesta) {
-        if (apuesta<0 || apuesta>dinero) {
-            System.out.println("Apuesta no valida");
-            return;
-        }
-        dinero -= apuesta;
-        this.apuesta = apuesta;
-    }
-
-
-    public void partirMano(){
-        if(apuesta > dinero || mano1.getCartas().size() != 2 || !mano1.getCartas().get(0).getValor().equals(mano1.getCartas().get(1).getValor())){
+    public void partirMano() {
+        if (!mano1.sePuedePartir()) {
             System.out.println("Esta mano no se puede partir");
             return;
         }
-        mano2 = new Mano();
+        if (dinero < mano1.getApuesta()) {
+            System.out.println("No tienes suficiente dinero para partir la mano");
+            return;
+        }
+        dinero -= mano1.getApuesta();
+        mano2 = new Mano(mano1.getApuesta());
         mano2.agregarCarta(mano1.getCartas().remove(1));
     }
-    
-    public  void fold(){
+
+    public void descartarMano() {
+        mano1.descartarMano();
+        mano2 = null;
+        fold = false;
+    }
+
+    // --- Fold (Póker) ---
+    public void fold() {
         fold = true;
     }
 
-    public boolean isFold(){
+    public boolean isFold() {
         return fold;
+    }
+
+    // --- Getters y Setters ---
+    public int getDinero() {
+        return dinero;
     }
 
     public String getNombre() {
         return nombre;
     }
 
-    public int getAsiento() { 
-        return asiento; 
+    public Mano getMano1() {
+        return mano1;
+    }
+
+    public Mano getMano2() {
+        return mano2;
+    }
+
+    public int getAsiento() {
+        return asiento;
     }
 
     public void setAsiento(int asiento) {
-        this.asiento=asiento;
+        this.asiento = asiento;
     }
 
     @Override
-public String toString() {
-    String info = nombre + " - [$" + dinero + "] | Apuesta: $" + apuesta + " | Mano 1: " + mano1;
-    if (mano2 != null) {
-        info += " | Mano 2: " + mano2;
+    public String toString() {
+        String info = nombre + " - Dinero $" + dinero + "\n | Mano 1: " + mano1;
+        if (mano2 != null) {
+            info += "\n | Mano 2: " + mano2;
+        }
+        return info;
     }
-    return info;
-}
-
 }
 
 

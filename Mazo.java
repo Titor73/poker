@@ -48,6 +48,10 @@ public class Mazo {
         }
     }
 
+    public int cantidadCartas() {
+        return this.Mazo.size();
+    }
+    
     public Carta nextCard (){
         return Mazo.remove(aleatorio.nextInt(Mazo.size()));
     }

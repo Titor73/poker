@@ -24,8 +24,6 @@ public class Crupier {
     public void darCartaBlackjack (Jugador jugador){
         jugador.recibirCartaBlackjack(mazo.nextCard());
     }
-
-
     
     //unico para crupier
 
@@ -45,4 +43,26 @@ public class Crupier {
     public void darCartaBlackjack (){
         mano.agregarCartaArriba(mazo.nextCard());
     }
+
+    public void finalBlackjack (){
+        mano.getCartas().get(0).voltearCarta();
+        pedirHata17();
+    }
+
+    public void pedirHata17 () {
+        if (mano.calcularPuntajeBlackjack() >= 17) return;
+        darCartaBlackjack();
+        pedirHata17();
+    }
+
+    //===========================
+
+    public Mazo getMazo() {
+        return mazo;
+    }
+
+    public Mano getMano() {
+        return mano;
+    }
+    
 }

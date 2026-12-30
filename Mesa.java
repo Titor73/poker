@@ -6,9 +6,9 @@ public class Mesa {
     private Crupier crupier; 
     private int pool;//solo valido en poker, en 21 se reparte por la casa
 
-    public Mesa(Crupier crupier) {
+    public Mesa() {
         this.jugadores = new Jugador[10];
-        this.crupier = crupier;
+        this.crupier = new Crupier();
         this.pool = 0;
     }
 
@@ -34,7 +34,13 @@ public class Mesa {
         }
     }
 
-
+    public void limpiarMesa () {
+        for(Jugador j : jugadores){
+            if(j==null) continue;
+            j.descartarMano();
+        }
+        crupier.getMano().descartarMano();
+    } 
 
     // Getters
     public Jugador[] getJugadores() { 
