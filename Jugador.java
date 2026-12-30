@@ -6,26 +6,40 @@ public class Jugador {
     private int dinero;
     private int apuesta;
     private String nombre;
-    private Mano manoJugador;
-    //siento que usar plantado y fold se podrian comprimir en un solo atributo, pero prefiero no arriesgar 
-    private boolean plantado;
+    private Mano mano1;
+    private Mano mano2; //para blackjack si decide partir la mano 
     private boolean fold;
+    // creando la mesa me di cuenta que me falto agregar el parametro de asiento al jugador para poder saber cuando se retira
+    private int asiento;
 
-
+    // este constructor lo ocupare? no creo pero se queda xd
     public Jugador(String nombre, Mano manoJugador) {
         this.dinero=2500; // todo jugador empieza con 2500
         this.nombre=nombre;
-        this.manoJugador=manoJugador;
-        this.plantado=false; // para blackjack
+        this.mano1=manoJugador;
+        this.mano2=null;
+        this.fold=false; // para poker
+    }
+
+    public Jugador(String nombre) {
+        this.dinero=2500; // todo jugador empieza con 2500
+        this.nombre=nombre;
+        mano1=new Mano();
+        mano2=null;
         this.fold=false; // para poker
     }
 
     public void ganarApuesta(int pool) {
         dinero += pool;
+
     }
 
     public void recibirCartaBlackjack(Carta carta) {
-        manoJugador.agregarCartaBlackjack(carta);
+        mano1.agregarCartaArriba(carta);
+    }
+
+    public void recibirCartaPoker(Carta carta) {
+        mano1.agregarCarta(carta);
     }
 
     public void apostar(int apuesta) {
@@ -36,21 +50,19 @@ public class Jugador {
         dinero -= apuesta;
         this.apuesta = apuesta;
     }
+
+
+    public void partirMano(){
+        if(apuesta > dinero || mano1.getCartas().size() != 2 || !mano1.getCartas().get(0).getValor().equals(mano1.getCartas().get(1).getValor())){
+            System.out.println("Esta mano no se puede partir");
+            return;
+        }
+        mano2 = new Mano();
+        mano2.agregarCarta(mano1.getCartas().remove(1));
+    }
     
-    public void Plantarse() {
-        plantado = true;
-    }
-
-    public void entrarApuesta(){
-        plantado = false;
-    }
-
     public  void fold(){
         fold = true;
-    }
-
-    public boolean isPlantado(){
-        return plantado;
     }
 
     public boolean isFold(){
@@ -61,9 +73,23 @@ public class Jugador {
         return nombre;
     }
 
-    @Override
-    public String toString() {
-        return nombre + " [$" + dinero + "] | Apuesta: $" + apuesta + " | Mano: " + manoJugador;
+    public int getAsiento() { 
+        return asiento; 
     }
 
+    public void setAsiento(int asiento) {
+        this.asiento=asiento;
+    }
+
+    @Override
+public String toString() {
+    String info = nombre + " - [$" + dinero + "] | Apuesta: $" + apuesta + " | Mano 1: " + mano1;
+    if (mano2 != null) {
+        info += " | Mano 2: " + mano2;
+    }
+    return info;
 }
+
+}
+
+
